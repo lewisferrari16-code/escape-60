@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESCAPE 60</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="loading" class="screen active">
+      <div class="loading-mark">60</div>
+      <h1>ESCAPE 60</h1>
+      <p>Preparing the room...</p>
+      <div class="loading-bar"><span></span></div>
+    </div>
+
+    <main id="menu" class="screen">
+      <div class="menu-vignette"></div>
+      <div class="menu-art" aria-hidden="true">
+        <img src="assets/escape-room.svg" alt="">
+      </div>
+      <section class="hero">
+        <div class="eyebrow">A 60 SECOND EXPERIENCE</div>
+        <h1><span>ESCAPE</span> <strong>60</strong></h1>
+        <p class="tagline">60 SECONDS. ONE ROOM. FIND YOUR WAY OUT.</p>
+        <div class="menu-actions">
+          <button class="primary" data-action="play">PLAY</button>
+          <button data-action="how">HOW TO PLAY</button>
+          <button data-action="settings">SETTINGS</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="levels" class="screen">
+      <header class="screen-header">
+        <button class="icon-btn" data-action="home" aria-label="Back">←</button>
+        <div><small>SELECT LOCATION</small><h2>Rooms</h2></div>
+        <div class="pb">PERSONAL BEST <b id="personal-best">0</b></div>
+      </header>
+      <div class="mode-row" id="mode-row"></div>
+      <div id="level-grid" class="level-grid"></div>
+    </main>
+
+    <main id="game" class="screen">
+      <header class="game-header">
+        <button class="icon-btn" data-action="pause" aria-label="Pause">Ⅱ</button>
+        <div class="room-title"><small id="room-number"></small><h2 id="room-name"></h2></div>
+        <div id="timer" class="timer"><small>TIME LEFT</small><strong>01:00</strong></div>
+        <button id="mute-btn" class="icon-btn" data-action="mute" aria-label="Mute">♪</button>
+      </header>
+      <div class="game-layout">
+        <section id="room" class="room">
+          <div class="room-scenery" id="room-scenery"></div>
+          <div id="hotspots"></div>
+        </section>
+        <aside class="sidebar">
+          <div class="panel inventory-panel">
+            <h3>Inventory <span id="inventory-count">0</span></h3>
+            <div id="inventory" class="inventory"></div>
+          </div>
+          <div class="panel clue-panel">
+            <h3>Clues</h3>
+            <div id="clues"></div>
+          </div>
+          <button class="hint-btn" data-action="hint">USE HINT <small>-100 pts</small></button>
+        </aside>
+      </div>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="modal-close" data-action="close-modal">×</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="overlay-card" id="overlay-card"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
